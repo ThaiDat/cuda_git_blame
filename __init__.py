@@ -53,7 +53,7 @@ class Command:
             return
         line = y0 + 1
         # call git blame
-        fn = ed.get_filename()
+        fn = ed.get_prop(app.PROP_FN, '')
         if len(fn) == 0:
             app.msg_status(_('Git Blame: Not a valid file'))
             return
@@ -65,7 +65,7 @@ class Command:
         '''
         Handle Blame Analyze command
         '''
-        fn = ed.get_filename()
+        fn = ed.get_prop(app.PROP_FN, '')
         if len(fn) == 0:
             app.msg_status(_('Git Blame: Not a valid file'))
             return
@@ -87,7 +87,7 @@ class Command:
             return
         line = y0 + 1
         # get file name
-        fn = ed.get_filename()
+        fn = ed.get_prop(app.PROP_FN, '')
         if len(fn) == 0:
             app.msg_status(_('Git Blame: Not a valid file'))
             return
@@ -98,7 +98,7 @@ class Command:
         '''
         Handle See file history command
         '''
-        fn = ed.get_filename()
+        fn = ed.get_prop(app.PROP_FN, '')
         if len(fn) == 0:
             app.msg_status(_('Git Blame: Not a valid file'))
             return
@@ -109,7 +109,7 @@ class Command:
         '''
         Handle See file history by committer command
         '''
-        fn = ed.get_filename()
+        fn = ed.get_prop(app.PROP_FN, '')
         if len(fn) == 0:
             app.msg_status(_('Git Blame: Not a valid file'))
             return
@@ -120,7 +120,7 @@ class Command:
         '''
         View file content in the past command
         '''
-        fn = ed.get_filename()
+        fn = ed.get_prop(app.PROP_FN, '')
         if len(fn) == 0:
             app.msg_status(_('Git Blame: Not a valid file'))
             return

@@ -1,4 +1,7 @@
-﻿1.6.0 2024-10-17
+﻿1.6.1 2026-11-21
+- Avoid deprecated API
+
+1.6.0 2024-10-17
 * Performance improvement
 + New command: See current line history
 
