@@ -1,4 +1,7 @@
-﻿1.6.1 2026-11-21
+﻿1.6.2 2026-12-17
+* Change config-file from cuda_git_blame.ini to plugins.ini (it is shared by many plugins)
+
+1.6.1 2026-11-21
 - Avoid deprecated API
 
 1.6.0 2024-10-17

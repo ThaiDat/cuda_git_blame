@@ -4,12 +4,12 @@ from cudatext import ed
 from cudax_lib import get_translation
 from .gitutils import git_blame, git_log, git_shortlog, git_show
 from .parser import parse_blame_one_line, parse_blame_analysis, parse_formatted_log
-from .settings import gsettings, load_ops, save_ops
+from .settings import gsettings, load_ops, save_ops, CONFIG_SECTION
 
 
 _ = get_translation(__file__)  # I18N
 
-FN_CONFIG = os.path.join(app.app_path(app.APP_DIR_SETTINGS), 'cuda_git_blame.ini')
+FN_CONFIG = os.path.join(app.app_path(app.APP_DIR_SETTINGS), 'plugins.ini')
 
 
 class Command:
@@ -37,6 +37,11 @@ class Command:
         '''
         save_ops(FN_CONFIG)
         app.file_open(FN_CONFIG)
+        # Jump to section
+        lines = [ed.get_text_line(i) for i in range(ed.get_line_count())]
+        y = lines.index('['+CONFIG_SECTION+']')
+        if y>=0:
+            ed.set_caret(0, y) 
 
     def do_blame_current_line(self):
         '''
